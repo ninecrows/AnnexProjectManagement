@@ -1,0 +1,68 @@
+WallThickness: 5"
+Ceiling 7.435'
+Datum "A"/L
+
+wall "A" horiz 8.94' to "F"/B "B"/B "BC"/L "CCD"/L
+door in "A" @ 0L 37" x 6.875' opens down hinge left
+
+wall "B" vert 23.5' to "A"/L "C"/L
+window "B" @ 15"B 37.5" x 53" ^ 28.5"
+window "B" @ 15"+37"+22"B 37.5"x53" ^ 28.5"
+window "B" @ 2.5"T 53.5" x 69" ^ 12.5"
+
+wall "C" horiz 23.4' to "B"/T "D"/T
+window in "C" @ 2.5"L 53.5" x 69" ^ 12.5"
+window in "C" @ 3.55'R 37.5" x 53" ^ 28.5"
+
+wall "D" vert 11.5' to "C"/R "E"/R
+door in "D" @ 4'/T 42" x 7' opens right hinge up 
+
+wall "NA" horiz 5.5' to "C"/R "D"/T
+window in "NA" 0L 5.175' x 4.9' ^ 12"
+
+wall "NB" vert 11.5' to "NA"/R "NC"/R
+window in "NB" 0T 3.725' x 4.9' ^ 12"
+door in "NB" 3.8'T 3' x 6.8' opens right hinge up
+window in "NB" 0B 3.75' x 4.9' ^ 12"
+
+wall "NC" horiz 5.5' to "NB"/B "D"/B "E"/R "H"/T
+
+wall "E" horiz 14' to "D"/B "NC"/L "F"/T-30 "BC"/L "CCD"/L
+door in "E" 4.6'R 5.5'L 47.5" x 7' opens up hinge left
+
+wall "F" vert 14' to "A"/R "G"/R
+
+wall "G" horiz 3' to "F"/T
+
+wall "H" vert 11.5' to "NC"/R "I"/R
+window in "H" 1.1'/T 45.5" x 61" ^ 28.5"
+window in "H" 1.7"/B 45.5" x 61" ^ 28.5"
+
+wall "BDT" horiz 14.85' to "H"/T "NB"/B 
+
+wall "I" horiz 14.85' to "H"/B "J"/B "BC"/R "BB"/B
+
+wall "J" vert 11.5' to "I"/L "BC"/R
+
+wall "CA" horiz 5.6' to "CB"/T "BB"/B-2'
+
+wall "CB" vert 2' to "CA"/R "I"/L-5.6'
+
+wall "BA" horiz 4.9' to "BD"/T "J"/T "BB"/T
+
+wall "BB" vert 11.5' to "BA"/R "BC"/R
+door in "BB" 3'/T 5'/B 40"x7' opens right hinge up
+
+wall "BC" horiz 4.9' to "BB"/B "BD"/B "A"/R "I"/L
+door in "BC" 1'/L 2.3'x7' open up hinge left
+
+wall "BD" vert 11.5' to BC/L "E"/L
+
+wall "CCA" vert 2' to "CCB"/L "BC"/L-1'
+
+wall "CCB" horiz 3' to "CCA"/B "CCC"/B
+
+wall "CCC" vert 2' to "CCB"/R "BC"/R-1' "CCD"/R-1'
+
+wall "CCD" horiz 3' to "CCC"/T "CCA"/T "I"/L "BC"/L "BC"/R
+

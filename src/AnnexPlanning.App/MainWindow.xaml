@@ -1,0 +1,184 @@
+<Window x:Class="AnnexPlanning.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:AnnexPlanning.App.Controls"
+        xmlns:vm="clr-namespace:AnnexPlanning.App.ViewModels"
+        Title="{Binding Title}" Height="850" Width="1400" WindowStartupLocation="CenterScreen"
+        Icon="Assets/AnnexPlanner.ico">
+    <Window.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />
+        <KeyBinding Key="O" Modifiers="Control" Command="{Binding OpenFolderCommand}" />
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,2,8,2" />
+            <Setter Property="Foreground" Value="#555" />
+        </Style>
+
+        <DataTemplate DataType="{x:Type vm:ItemViewModel}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" />
+                <TextBlock Text="{Binding SizeText}" Foreground="#555" />
+                <TextBlock Text="{Binding MountText}" Foreground="#555" Margin="0,0,0,8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                    </Grid.RowDefinitions>
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Center X" />
+                    <TextBox Grid.Column="1" Text="{Binding XText, ValidatesOnExceptions=True}" />
+                    <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="Center Y" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding YText, ValidatesOnExceptions=True}" />
+                    <TextBlock Grid.Row="2" Style="{StaticResource FieldLabel}" Text="Bottom at" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ElevationText, ValidatesOnExceptions=True}" />
+                    <TextBlock Grid.Row="3" Style="{StaticResource FieldLabel}" Text="Top at" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding TopText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="4" Style="{StaticResource FieldLabel}" Text="Rotation" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding RotationText}" VerticalAlignment="Center" />
+                </Grid>
+                <TextBlock Text="Distance to walls" FontWeight="SemiBold" Margin="0,10,0,2" />
+                <TextBlock Text="{Binding ClearanceText}" />
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <Button Content="Open folder…" Command="{Binding OpenFolderCommand}" ToolTip="Ctrl+O" />
+                <Button Content="Reload" Command="{Binding ReloadCommand}" ToolTip="Re-read Walls.txt and Cabinets.json" />
+                <Button Content="Save layout" Command="{Binding SaveCommand}" ToolTip="Ctrl+S — writes Layout.json" />
+                <Separator />
+                <CheckBox Content="Base items" IsChecked="{Binding ShowFloorItems}" Margin="4,0" />
+                <CheckBox Content="Upper items" IsChecked="{Binding ShowWallItems}" Margin="4,0" />
+                <CheckBox Content="Snap" IsChecked="{Binding SnapEnabled}" Margin="4,0" ToolTip="Hold Alt while dragging to move freely" />
+                <CheckBox Content="Wall names" IsChecked="{Binding ShowWallNames}" Margin="4,0" />
+                <Separator />
+                <Button Content="Zoom to fit" Click="ZoomToFit_Click" ToolTip="F" />
+                <Separator />
+                <ToggleButton Content="Place view" IsChecked="{Binding IsPlacingView}" ToolTip="Click where you're standing on the plan and drag toward where you're looking. Drag the marker to move it, or its arrow tip to turn it." />
+                <Button Content="Eye view" Click="EyeView_Click" ToolTip="Open the eye-level view from the marker" />
+            </ToolBar>
+        </ToolBarTray>
+
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="{Binding StatusText}" />
+            <Separator />
+            <StatusBarItem Content="{Binding CursorText}" />
+        </StatusBar>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" MinWidth="150" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="320" MinWidth="200" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Cabinet catalogue -->
+            <DockPanel Margin="6">
+                <TextBlock DockPanel.Dock="Top" Text="Cabinets (W × D × H, inches)" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                    <Button Content="Add selected to plan" Command="{Binding AddSelectedDefinitionCommand}" Margin="0,0,0,4" />
+                    <Button Content="Stage all unplaced below plan" Command="{Binding StageUnplacedCommand}" />
+                </StackPanel>
+                <ListBox ItemsSource="{Binding Definitions}" SelectedItem="{Binding SelectedDefinition}"
+                         MouseDoubleClick="Definitions_MouseDoubleClick">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:DefinitionViewModel}">
+                            <StackPanel x:Name="Row" Orientation="Horizontal" ToolTip="{Binding Description}">
+                                <TextBlock Text="{Binding Id}" FontWeight="SemiBold" Width="34" />
+                                <TextBlock Text="{Binding SizeText}" Width="120" />
+                                <TextBlock Text="{Binding Kind}" Foreground="#777" />
+                            </StackPanel>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsPlaced}" Value="True">
+                                    <Setter TargetName="Row" Property="Opacity" Value="0.45" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+
+            <!-- Plan -->
+            <Border Grid.Column="2" BorderBrush="#CCC" BorderThickness="1">
+                <c:PlanCanvas x:Name="Plan"
+                              Project="{Binding Project}"
+                              SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                              Revision="{Binding Revision}"
+                              ShowFloorItems="{Binding ShowFloorItems}"
+                              ShowWallItems="{Binding ShowWallItems}"
+                              SnapEnabled="{Binding SnapEnabled}"
+                              ShowWallNames="{Binding ShowWallNames}"
+                              ViewMarker="{Binding View, Mode=TwoWay}"
+                              IsPlacingView="{Binding IsPlacingView, Mode=TwoWay}">
+                    <c:PlanCanvas.InputBindings>
+                        <KeyBinding Key="R" Command="{Binding RotateRightCommand}" />
+                        <KeyBinding Key="R" Modifiers="Shift" Command="{Binding RotateLeftCommand}" />
+                        <KeyBinding Key="Delete" Command="{Binding DeleteCommand}" />
+                        <KeyBinding Key="D" Modifiers="Control" Command="{Binding DuplicateCommand}" />
+                        <KeyBinding Key="Return" Modifiers="Alt" Command="{Binding PropertiesCommand}" />
+                    </c:PlanCanvas.InputBindings>
+                </c:PlanCanvas>
+            </Border>
+
+            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" />
+
+            <!-- Properties and messages -->
+            <Grid Grid.Column="4" Margin="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <GroupBox Header="Selected item" Padding="6">
+                    <StackPanel>
+                        <TextBlock Text="Click a cabinet on the plan to select it." Foreground="#777">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Selected}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <ContentControl Content="{Binding Selected}" />
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="⟲ 90°" Command="{Binding RotateLeftCommand}" Margin="0,0,4,4" Padding="6,2" ToolTip="Shift+R" />
+                            <Button Content="⟳ 90°" Command="{Binding RotateRightCommand}" Margin="0,0,4,4" Padding="6,2" ToolTip="R" />
+                            <Button Content="On floor" Command="{Binding OnFloorCommand}" Margin="0,0,4,4" Padding="6,2" />
+                            <Button Content="Top at ceiling" Command="{Binding TopAtCeilingCommand}" Margin="0,0,4,4" Padding="6,2" />
+                            <Button Content="Duplicate" Command="{Binding DuplicateCommand}" Margin="0,0,4,4" Padding="6,2" ToolTip="Ctrl+D" />
+                            <Button Content="Delete" Command="{Binding DeleteCommand}" Margin="0,0,4,4" Padding="6,2" ToolTip="Delete" />
+                            <Button Content="Properties…" Command="{Binding PropertiesCommand}" Margin="0,0,4,4" Padding="6,2" ToolTip="Edit this cabinet's size, type and placement (or double-click it, or right-click → Properties)" />
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Grid.Row="1" Header="Messages" Padding="2" Margin="0,6,0,0">
+                    <ListBox ItemsSource="{Binding Diagnostics}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </GroupBox>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

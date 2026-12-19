@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>AnnexPlanning.App</RootNamespace>
+    <AssemblyName>AnnexPlanning</AssemblyName>
+    <!-- Exe icon (Explorer, taskbar, Start menu shortcut). Regenerate with tools\make_icon.py. -->
+    <ApplicationIcon>Assets\AnnexPlanner.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Window title-bar icon. -->
+    <Resource Include="Assets\AnnexPlanner.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AnnexPlanning.Core\AnnexPlanning.Core.csproj" />
+  </ItemGroup>
+</Project>

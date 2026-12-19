@@ -1,0 +1,60 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!--
+    Installs per machine to Program Files\Annex Planner with a Start menu shortcut.
+    Reference copies of Walls.txt, Cabinets.json (and Layout.json, if the solution folder has one) go in
+    Program Files\Annex Planner\Reference; on first run the app copies them to Documents\Annex Planner,
+    where edits and saves go. Uninstalling or upgrading never touches the Documents copy.
+    Each build gets a new product code, so installing a newer build simply replaces the old one.
+  -->
+  <Package Name="Annex Planner"
+           Manufacturer="NineCrows"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="7C3B9E2A-5D41-4F8E-9A63-2B1F0C8D4E57"
+           Scope="perMachine">
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Icon for Settings > Apps / Add or Remove Programs and for the Start menu shortcut. -->
+    <Icon Id="AnnexPlanner.ico" SourceFile="$(var.AppIcon)" />
+    <Property Id="ARPPRODUCTICON" Value="AnnexPlanner.ico" />
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Annex Planner">
+        <Directory Id="ReferenceFolder" Name="Reference" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Annex Planner">
+      <!-- Everything dotnet publish produced, subfolders included. -->
+      <Files Directory="INSTALLFOLDER" Include="$(var.PublishDir)**" />
+
+      <!-- Start menu shortcut. Windows Installer's validation (ICE38/43/57) wants a shortcut in its own component
+           with an HKCU registry value as the key path; this is the pattern from the WiX documentation. -->
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+        <Shortcut Id="AppShortcut"
+                  Name="Annex Planner"
+                  Description="Lay out cabinets in the in-law apartment"
+                  Target="[INSTALLFOLDER]AnnexPlanning.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AnnexPlanner.ico" />
+        <RegistryValue Root="HKCU" Key="Software\NineCrows\AnnexPlanning" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Directory="ReferenceFolder">
+        <File Source="$(var.ReferenceDir)Walls.txt" />
+      </Component>
+      <Component Directory="ReferenceFolder">
+        <File Source="$(var.ReferenceDir)Cabinets.json" />
+      </Component>
+      <?ifdef HasLayout ?>
+      <Component Directory="ReferenceFolder">
+        <File Source="$(var.ReferenceDir)Layout.json" />
+      </Component>
+      <?endif?>
+
+    </Feature>
+  </Package>
+</Wix>

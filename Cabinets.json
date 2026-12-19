@@ -1,0 +1,40 @@
+{
+    "cabinets" : {
+	{
+	    "1":{ "w":36,   "d":24, "h":34.5, "type":"2 Doors", "loc":"low" },
+	    "2":{ "w":19.5, "d":12, "h":48,   "type":"Glass Doors", "loc":"high" },
+	    "3":{ "w":19.5, "d":12, "h":48,   "type":"Glass Doors", "loc":"high" },
+	    "4":{ "w":29.5, "d":24, "h":34.5, "type":"3 Drawers", "loc":"low" },	    
+	    "5":{ "w":30,   "d":24, "h":84,    "type":"Ovens 2 Doors Top Drawer", "loc":"low" },
+	    "6":{ "w":15,   "d":24, "h":84,    "type":"Tall 2 Doors", "loc":"low" },
+	    
+	    "7":{ "w":36, "d":36, "h":34.5, "type":"corner sink", "loc":"low" },
+	     
+	    "8":{ "w":24, "d":23.5, "h":34.5, "type":"2 Doors 1 Drawer", "loc":"low" },
+	    "9":{ "w":24, "d":23.5, "h":34.5, "type":"2 Doors 1 Drawer", "loc":"low" },
+	    "10":{ "w":17.5, "d":24, "h":34.5, "type":"1 Door 1 Drawer", "loc":"low" },
+	    "11":{ "w":12, "d":24, "h":34.5, "type":"1 Door 1 Drawer", "loc":"low" },
+	    "12":{ "w":32.5, "d":12, "h":30, "type":"2 Doors", "loc":"high" },
+	    "13":{ "w":42, "d":12, "h":30, "type":"2 Doors", "loc":"high" },
+	    "14":{ "w":31, "d":12, "h":30, "type":"2 Doors", "loc":"high" },
+	    "15":{ "w":33, "d":24, "h":34.5, "type":"2 Doors 2 Drawers above", "loc":"low" },
+	    
+	    "16":{ "w":30, "d":24, "h":34.5, "type":"2 Doors 2 Drawers above", "loc":"low" },
+	    "17":{ "w":029.5, "d":12, "h":30, "type":"2 Doors", "loc":"high" },
+	    "18":{ "w":36, "d":12, "h":30, "type":"2 Doors", "loc":"high" },
+	    "19":{ "w":19, "d":24, "h":34.5, "type":"1 Door 1 Drawer", "loc":"low" },
+	    "20":{ "w":19.25, "d":24, "h":34.5, "type":"1 Door 1 Drawer", "loc":"low" },
+	    "21":{ "w":29.5, "d":12, "h":34.5, "type":"2 Doors", "loc":"low" },
+	    "22":{ "w":29.5, "d":12, "h":34.5, "type":"2 Doors", "loc":"low" },
+
+	    "1x":{ "w":21,   "d":12, "h":36, "type":"", "loc":"high" },
+	    "2x":{ "w":21,   "d":12, "h":36, "type":"", "loc":"high"  },
+	    "3x":{ "w":24,   "d":24, "h":36, "type":"corner", "loc":"high"  },
+	    "4x":{ "w":29.5,   "d":12, "h":36, "type":"", "loc":"high"  },
+	    "5x":{ "w":30,   "d":12, "h":36, "type":"", "loc":"high"  },
+	    "6x":{ "w":30,   "d":12, "h":21, "type":"", "loc":"high"  },
+	    "7x":{ "w":16,   "d":12, "h":36, "type":"", "loc":"high"  },
+	    "8x":{ "w":35.5,   "d":12, "h":18, "type":"", "loc":"high"  }
+	}
+    }
+}
